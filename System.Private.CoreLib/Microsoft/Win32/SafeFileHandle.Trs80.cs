@@ -12,8 +12,6 @@ namespace Microsoft.Win32
 
         internal int Position => FCB[5] + (FCB[10] * _lrl);
 
-        internal int _position = 0;
-
         public bool IsInvalid => FCB is null;
 
         public int GetFileLength()

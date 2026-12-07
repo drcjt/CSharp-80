@@ -8,7 +8,7 @@
             throw new NotImplementedException();
         }
 
-        private unsafe static bool ExistsCore(string fullPath, out bool isDirectory)
+        private unsafe static bool ExistsCore(string fullPath)
         {
             throw new NotImplementedException();
         }

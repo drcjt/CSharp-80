@@ -15,6 +15,7 @@ namespace Microsoft.Win32
 
         public void Close()
         {
+            throw new PlatformNotSupportedException();
         }
     }
 }

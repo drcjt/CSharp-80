@@ -10,7 +10,6 @@ namespace System.IO
             if (handle.Position != fileOffset)
             {
                 // TODO: seek to position
-                //Interop.Trsdos.Seek();
             }
 
             // Read bytes

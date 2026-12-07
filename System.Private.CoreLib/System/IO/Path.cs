@@ -30,7 +30,7 @@ namespace System.IO
                 return false;
             }
 
-            bool result = ExistsCore(fullPath, out bool isDirectory);
+            bool result = ExistsCore(fullPath);
             return result;
         }
     }

@@ -12,10 +12,8 @@ namespace System.IO
             return path;
         }
 
-        private unsafe static bool ExistsCore(string fullPath, out bool isDirectory)
+        private unsafe static bool ExistsCore(string fullPath)
         {
-            isDirectory = false;
-
             bool exists = false;
             if (SafeFileHandle.TryOpen(fullPath, out SafeFileHandle? handle))
             {

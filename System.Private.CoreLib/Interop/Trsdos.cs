@@ -2,7 +2,7 @@
 
 namespace Interop
 {
-    public class Trsdos
+    internal static class Trsdos
     {
         [DllImport(Libraries.Runtime, EntryPoint = "SystemNative_Open")]
         internal static unsafe extern ushort Open(byte* fcb, byte* buffer);
@@ -11,6 +11,6 @@ namespace Interop
         internal static unsafe extern ushort Close(byte* fcb);
 
         [DllImport(Libraries.Runtime, EntryPoint = "SystemNative_Read")]
-        public static unsafe extern int Read(byte* fcb);
+        internal static unsafe extern int Read(byte* fcb);
     }
 }
