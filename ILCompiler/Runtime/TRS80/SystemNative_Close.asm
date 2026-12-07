@@ -1,0 +1,7 @@
+SystemNative_Close:
+	POP HL		; SAVE RETURN ADDRESS
+	POP DE		; FCB
+
+	CALL 4428H
+
+	JP (HL)

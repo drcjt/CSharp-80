@@ -100,14 +100,14 @@ namespace ILCompiler.TypeSystem.Common
             if (thisType == otherType)
                 return true;
 
+            if (thisType.GetType() != otherType.GetType())
+                return false;
+
             if (thisType is SignatureTypeVariable || thisType is SignatureMethodVariable)
                 return false;
 
             if (thisType is ArrayType arrayType)
             {
-                if (otherType is not ArrayType)
-                    return false;
-
                 var otherArrayType = (ArrayType)otherType;
                 if (arrayType.Rank != otherArrayType.Rank)
                     return false;
@@ -120,10 +120,7 @@ namespace ILCompiler.TypeSystem.Common
                 return ((ParameterizedType)thisType).ParameterType.IsEquivalentTo(((ParameterizedType)otherType).ParameterType);
             }
 
-            if (thisType is DefType && otherType is DefType)
-                return ((DefType)thisType).IsEquivalentToDefType((DefType)otherType);
-
-            return false;
+            return ((DefType)thisType).IsEquivalentToDefType((DefType)otherType);
         }
 
         private static bool IsEquivalentToDefType(this DefType thisType, DefType otherType)
