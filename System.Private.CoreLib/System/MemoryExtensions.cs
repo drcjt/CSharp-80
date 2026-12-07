@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
 namespace System
@@ -10,6 +11,12 @@ namespace System
             if (text == null)
                 return ReadOnlySpan<char>.Empty;
             return new ReadOnlySpan<char>(ref text.GetRawStringData(), text.Length);
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static Span<T> AsSpan<T>(this T[]? array, int start, int length)
+        {
+            return new Span<T>(array, start, length);
         }
 
         public static bool SequenceEqual<T>(this Span<T> span, ReadOnlySpan<T> other) where T : IEquatable<T>

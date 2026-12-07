@@ -132,6 +132,9 @@
     <EmbeddedResource Include="Runtime\FailFast.asm" />
     <EmbeddedResource Include="Runtime\ThrowEx.asm" />
     <EmbeddedResource Include="Runtime\RangeCheckFail.asm" />
+    <EmbeddedResource Include="Runtime\TRS80\SystemNative_Close.asm" />
+    <EmbeddedResource Include="Runtime\TRS80\SystemNative_Read.asm" />
+    <EmbeddedResource Include="Runtime\TRS80\SystemNative_Open.asm" />
     <EmbeddedResource Include="Runtime\VirtualCall.asm" />
     <EmbeddedResource Include="Runtime\NewString.asm" />
     <EmbeddedResource Include="Runtime\print.asm" />
